@@ -78,7 +78,7 @@ where:
 *  eta           are the coefficients of the monomials in the nth-order Volterra operator. The order of the coefficients follows the order of the monomials computed by alltupels.m, e.g., for 2D input and the 2nd-order operator, we have
 
 |indices         |monomials            |coefficient          |result |
-
+| :---           |    :----:           |    :----:           | ---:  |
 |1     1         |x1^2                 |h_11                 |eta(1) |
 
 |2     1         |x2*x1                |h_21                 |eta(2) |
