@@ -4,8 +4,9 @@
 
 The function gpP_amsd.m selects the optimal hyperparameters of the Gaussian process using either the minimum of minus the log likelihood (LLH) [1], Geissers surrogate predictive probability (GPP) [2] or the mean squared leave-one-out (LOO) error [3].
 
-Usage: gp = gpP_amsd(nit, hp0, input, target, ptype, method, degrees)
-
+```
+gp = gpP_amsd(nit, hp0, input, target, ptype, method, degrees)
+```
 where:
 
 * nit          is the number of iterations
@@ -40,9 +41,9 @@ than using the raw hyperparameters themselves.
 ## Computation of the predictive distribution
 
 Computation of the predictive distribution (i.e., predictive mean and variance) of the output for a new, previously unseen input is done by the gpP_pred.m.
-
-Usage: [m var] = gpP_pred(gp, input, target, test)
-
+```
+[m var] = gpP_pred(gp, input, target, test)
+```
 where: 
 
 * gp     is a Gaussian Process struct with precomputed variables
@@ -51,9 +52,9 @@ where:
 * pr_var is a (column) vector (of size nn) of predicted variances
 
 Note that predicted variances should be only computed when hyperparameters were chosen by either 'llh' or 'gpp'. Optimizing "loo" determines variances only up to a scale factor! The gaussian process struct 'gp' must contain the precomputed inverse variance 'gp.invK'. This is computed with 'gpP_eval'. If gpP_ams(d) is used for model selection all the necessary values are filled in. (Note that invKt must be computed with centered target data, but target must be given uncentered to get consistent predictions. On output, mean and (noise free) variance are returned.) If no model selection was done before, the ‘gp’ struct can be filled by the function gpP_build.m.
-
-Usage: gp = buildGP(type, degree, hp, method, target)
-
+```
+gp = buildGP(type, degree, hp, method, target)
+```
 where:
 
 * type      is a string containing the polynomial type: ('ihp': inhomogeneous polynomial kernel, 'ap': adaptive polynomial kernel)
@@ -67,9 +68,9 @@ where:
 ## Computation of the explicit nth-order Volterra operator
 
 The computation of the explicit nth-order Volterra operator from the implicitly given polynomial expansion is done by the function gpP_volt.m.
-
-Usage: eta = gpP_volt(gp, volt_deg)
-
+```
+eta = gpP_volt(gp, volt_deg)
+```
 where:
 
 * gp            is a Gaussian Process struct with precomputed variables
