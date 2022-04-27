@@ -80,11 +80,8 @@ where:
 |indices         |monomials            |coefficient          |result |
 | :---           |    :----:           |    :----:           | ---:  |
 |1     1         |x1^2                 |h_11                 |eta(1) |
-
 |2     1         |x2*x1                |h_21                 |eta(2) |
-
 |1     2         |x1*x2                |h_21                 |eta(3) |
-
 |2     2         |x2^2                 |h_22                 |eta(4) |
 
 In general, starting with 1, the nth index is only changed when the (n-1)th index has undergone all possible permutations.
