@@ -77,15 +77,15 @@ where:
 * volt_deg is the degree of the Volterra operator of interest
 *  eta           are the coefficients of the monomials in the nth-order Volterra operator. The order of the coefficients follows the order of the monomials computed by alltupels.m, e.g., for 2D input and the 2nd-order operator, we have
 
-indices         monomials            coefficient          result
+|indices         |monomials            |coefficient          |result |
 
-1     1 =>      x1^2                                 h_11                 eta(1)
+|1     1         |x1^2                 |h_11                 |eta(1) |
 
-2     1 =>      x2*x1                               h_21                 eta(2)
+|2     1         |x2*x1                |h_21                 |eta(2) |
 
-1     2 =>      x1*x2                               h_21                 eta(3) 
+|1     2         |x1*x2                |h_21                 |eta(3) |
 
-2     2 =>      X2^2                                 h_22                 eta(4)
+|2     2         |x2^2                 |h_22                 |eta(4) |
 
 In general, starting with 1, the nth index is only changed when the (n-1)th index has undergone all possible permutations.
 
