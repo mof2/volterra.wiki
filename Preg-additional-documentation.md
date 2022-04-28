@@ -302,5 +302,5 @@ optimal hyperparameter set 'hyp_opt', the number of iterations 'ni', and the val
 'f0' of the objective function at the found minimum. The training targets 'tgt'
 must be provided for computing the objective function.
 
-        This code is based on Carl Rasmussen's minimize.m MATLAB script (see copyright
-        notice in the code) and its Python adaptation by R. Memisevic.
+This code is based on Carl Rasmussen's minimize.m MATLAB script (see copyright
+notice in the code) and its Python adaptation by R. Memisevic.
