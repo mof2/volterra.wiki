@@ -220,3 +220,87 @@ usually computes the Cholesky inverse of the (precomputed) covariance of the GP.
 If this fails, the pseudo inverse is used instead. In case the model selection
 method is set to 'llh', the method additionally computes the log of the
 determinant which is needed in the log likelihood criterion.
+
+## objective()
+
+evaluate objective function for model selection::
+
+        (f, df, err) = objective(y, hyp, modsel)
+
+returns the value f of the objective function for given set 'hyp' of
+hyperparameters, and additionally the set of derivatives df of the objective
+function with respect to the hyperparameters. The objective function is either the
+log likelihood (llh), Geissers surrogate predictive probability (gpp), or the
+leave-one-out error (loo), depending on the setting during initialization. The
+analytically computed derivatives df are returned as a vector with the same
+dimensionality as hyp. When 'loo' is chosen as evaluation criterion, the
+derivative w.r.t. the signal standard deviation is always set to 0 (although it is
+not 0 in reality) such that it remains constant during minimization. If anything
+goes wrong the error parameter err is set to 1 (currently unused). The method
+additionally needs the training outputs 'y' and the model selection method.
+
+## copy()
+
+Copy the trained model from another Preg instance and re-use it
+here.
+
+## pred_meanvar()
+
+Computation of the predictive distribution (i.e., predictive mean and variance) of
+the output for a new, previously unseen input::
+
+        means, variances = pred_meanvar(test)
+
+returns the predicted means and variances for the test input as a numpy vector.
+The test input must be a m x D vector array where the dimensionality of the
+vectors is the same as that of the training data vectors. An automatic
+model selection or fit() has to be run before to get the optimal hyperparameters.
+In addition, most of the computationally expensive terms are precomputed during ams()
+or amsd() which greatly accelerates the prediction.
+
+Note that predicted variances should be only computed when hyperparameters were
+chosen by either 'llh' or 'gpp'. Optimizing "loo" determines variances only up to
+a scale factor!
+
+## preg()
+
+Convenience function combining amsd(), pred_mean() and error reporting::
+
+        (tr_err, te_err) = preg(nit, test, test_target, degs)
+
+first calls amsd() for the array of polynomial degrees 'degs' in case the GP is of
+polynomial type, otherwise ams() is called for model selection. Next, predictive
+means are computed for the training and test data 'test' using predict(). From
+the provided training and test targets (parameter 'test_target') the mean square
+error is computed and returned. 'tr_err' is the MSE on the training set, 'te_err'
+the MSE on the test set. 'nit' is the maximal number of line searches during
+minimization. Clearly, the number of test targets must be the same as that of the
+test input vectors.
+
+## volt()
+
+Computation of the explicit nth-order Volterra operator from the implicitly given
+polynomial expansion:
+
+        eta = gp.volt(p)
+
+returns the explicit  pth-order Volterra operator coefficients in the form of a tensor,
+i.e. if the input is d-dimensional, the tensor of order p is of size d x d x .... p
+times ... x d. The coefficient with index i1 i2 ..... id is the weight factor of the
+monomial x_i1 * x_i2 * ... * x_id in the discrete Volterra operator.
+
+## minimize()
+
+minimize an objective function using gradient descent::
+
+        (hyp_opt, ni, f0) = minimize(tgt, hyp, modsel, n_iter)
+
+minimizes one of the objective functions 'llh', 'gpp', or 'loo' set in the GP
+initialization in hyperparameter space. The starting value for the hyperparameters
+is hyp0, the maximum number of line searches is n_iter. The method returns the
+optimal hyperparameter set 'hyp_opt', the number of iterations 'ni', and the value
+'f0' of the objective function at the found minimum. The training targets 'tgt'
+must be provided for computing the objective function.
+
+        This code is based on Carl Rasmussen's minimize.m MATLAB script (see copyright
+        notice in the code) and its Python adaptation by R. Memisevic.
