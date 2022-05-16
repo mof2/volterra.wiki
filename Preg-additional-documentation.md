@@ -31,6 +31,31 @@ hyperparameters themselves.
 The training outputs must be a one-dimensional array with the same number n of entries
 as in the training inputs.
 
+## Class Logger
+   
+Logger used for preg. For having exact control over start and stop of logging,
+the logger should be initialized as
+
+    with Logger(name, loglevel) as lg:
+        : (code where the logger needs to be active)
+
+This avoids that the logger remains active after the script stops. Parameters:
+
+    * name: Logger name (default: 'logger')
+    * loglevel: one of the standard log levels of the logging module (default:
+      logging.DEBUG or 10)
+
+Warnings are output in yellow, errors in red using the methods warn(message) and
+error(message). warn() uses the warning mechanism from the standard warnings module
+which are rerouted to the logger. error(message exception) throws an exception after
+displaying the message the type of which can be provided as second argument (default:
+Exception). Usel level and debug information are displayed using info(message) and
+debug(message). All messages can be disabled by setting the loglevel appropriately.
+
+The logger supports additional logging to a file which is started using the method
+start_logfile(logfilename) and stopped by stop_logfile(). The number of currently
+open logfiles is obtained by calling get_nlogfiles().
+
 ## __repr__()
 
 returns a printable representation of the GP object such that it is possible to
